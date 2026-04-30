@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ccxsstwr2twlb"]
+
+[node name="hole" type="CSGSphere3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 0)
+operation = 2
+radius = 1.0

@@ -1,0 +1,211 @@
+[gd_scene load_steps=15 format=3 uid="uid://cxngs2hkjrq"]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_ux6vn"]
+[ext_resource type="Texture2D" uid="uid://3ke0l6da3yva" path="res://assets/textures/grids/Light/texture_06.png" id="2_16i3v"]
+[ext_resource type="Texture2D" uid="uid://dprwn2mbhlchg" path="res://assets/textures/grids/Green/texture_08.png" id="3_batwq"]
+[ext_resource type="PackedScene" uid="uid://bjhcjf4412dvj" path="res://weapons/rpg.tscn" id="5_h83vm"]
+[ext_resource type="PackedScene" uid="uid://gq8gbyc4echt" path="res://props/deadly-block.tscn" id="5_utnkf"]
+[ext_resource type="PackedScene" uid="uid://ds04nuypx3vt6" path="res://weapons/rocket.tscn" id="6_d3n1m"]
+[ext_resource type="PackedScene" uid="uid://bs3eyhhg2rcia" path="res://props/exit_door.tscn" id="6_gury1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n4tg2"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_dqfv0"]
+sky_material = SubResource("ProceduralSkyMaterial_n4tg2")
+
+[sub_resource type="Environment" id="Environment_siba8"]
+background_mode = 2
+sky = SubResource("Sky_dqfv0")
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 2.0
+sdfgi_use_occlusion = true
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dab4b"]
+albedo_texture = ExtResource("2_16i3v")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nfygw"]
+albedo_texture = ExtResource("3_batwq")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4hmpm"]
+albedo_texture = ExtResource("2_16i3v")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ymwv1"]
+albedo_texture = ExtResource("2_16i3v")
+uv1_triplanar = true
+
+[node name="LevelTutorial" type="Node3D"]
+script = ExtResource("1_ux6vn")
+lowest_point = -10.0
+
+[node name="Enviroment" type="Node" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Enviroment"]
+environment = SubResource("Environment_siba8")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Enviroment"]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Meshes" type="Node3D" parent="."]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.35, -0.1, -7)
+material_override = SubResource("StandardMaterial3D_dab4b")
+use_collision = true
+size = Vector3(3.9, 10.2, 26)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 0, -6)
+material_override = SubResource("StandardMaterial3D_dab4b")
+use_collision = true
+size = Vector3(3.2, 10, 24)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.2, 2.5, 7)
+material_override = SubResource("StandardMaterial3D_dab4b")
+use_collision = true
+size = Vector3(2, 5, 13.1)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.7, -2.3, -3)
+material_override = SubResource("StandardMaterial3D_dab4b")
+use_collision = true
+size = Vector3(0.1, 4, 6.3)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.15, -22.15)
+material_override = SubResource("StandardMaterial3D_dab4b")
+use_collision = true
+size = Vector3(16.6, 9.7, 4.3)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.25, -1.6)
+material_override = SubResource("StandardMaterial3D_nfygw")
+use_collision = true
+size = Vector3(6.4, 0.5, 0.2)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.5, 1.8)
+material_override = SubResource("StandardMaterial3D_nfygw")
+use_collision = true
+size = Vector3(4.5, 3, 0.2)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.5, -8.2)
+material_override = SubResource("StandardMaterial3D_nfygw")
+use_collision = true
+size = Vector3(6.8, 3, 0.2)
+
+[node name="floor" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.25, -2)
+material_override = SubResource("StandardMaterial3D_4hmpm")
+use_collision = true
+size = Vector3(8, 0.5, 20)
+
+[node name="floor2" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.25, -17.5)
+material_override = SubResource("StandardMaterial3D_4hmpm")
+use_collision = true
+size = Vector3(14, 0.5, 5)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2.5, -18.65)
+material_override = SubResource("StandardMaterial3D_ymwv1")
+use_collision = true
+size = Vector3(1, 5, 7.3)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 2.5, -16.05)
+material_override = SubResource("StandardMaterial3D_ymwv1")
+use_collision = true
+size = Vector3(1.4, 5, 2.1)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.05, 2.5, -16.05)
+material_override = SubResource("StandardMaterial3D_ymwv1")
+use_collision = true
+size = Vector3(0.7, 5, 2.1)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.6, -16.05)
+material_override = SubResource("StandardMaterial3D_ymwv1")
+use_collision = true
+size = Vector3(1.2, 2.8, 2.1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.1, -15.15)
+material_override = SubResource("StandardMaterial3D_ymwv1")
+use_collision = true
+size = Vector3(1.2, 2.2, 0.3)
+
+[node name="Killers" type="Node3D" parent="."]
+
+[node name="deadly" parent="Killers" instance=ExtResource("5_utnkf")]
+
+[node name="Weapons" type="Node3D" parent="."]
+
+[node name="RPG" parent="Weapons" instance=ExtResource("5_h83vm")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.2, 1, -5)
+
+[node name="rocket" parent="Weapons" instance=ExtResource("6_d3n1m")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -3, 0, -6)
+
+[node name="rocket2" parent="Weapons" instance=ExtResource("6_d3n1m")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -2.8, 0, -6)
+
+[node name="start_position" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 4)
+
+[node name="ExitDoor" parent="." instance=ExtResource("6_gury1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -17)
+
+[node name="Text" type="Node3D" parent="."]
+
+[node name="Label3D" type="Label3D" parent="Text"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 2.63437)
+pixel_size = 0.006
+text = "Try moving around to move around!"
+
+[node name="Label3D2" type="Label3D" parent="Text"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 1.7, -2.36563)
+pixel_size = 0.006
+text = "Jump to move up!"
+
+[node name="Label3D3" type="Label3D" parent="Text"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.4, -7.11817)
+pixel_size = 0.006
+text = "Hmmm... what could we do about this wall?"
+
+[node name="Label3D4" type="Label3D" parent="Text"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.4, -9.71817)
+pixel_size = 0.006
+text = "Blow a blasted hole in it, that's what!"
+
+[node name="Label3D5" type="Label3D" parent="Text"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.4, -15.7182)
+pixel_size = 0.006
+text = "Hmmm... that red stuff is probably candy.
+Sprint to it!"
+
+[node name="Label3D7" type="Label3D" parent="Text"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -9.6, 2, -18.5182)
+pixel_size = 0.006
+text = "There is nothing important
+about the blinking door...
+
+ignore it
+
+
+(really)"
+
+[node name="Label3D6" type="Label3D" parent="Text"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -1.21768, -19.5182)
+pixel_size = 0.01
+text = "LOL gullible idiot"

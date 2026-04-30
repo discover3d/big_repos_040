@@ -1,0 +1,299 @@
+[gd_scene load_steps=9 format=3 uid="uid://c0plwq23bkc47"]
+
+[ext_resource type="Script" path="res://menu/menu.gd" id="1_mbsch"]
+[ext_resource type="VideoStream" path="res://demos/0070-0510.ogv" id="2_n5e14"]
+[ext_resource type="Script" path="res://addons/SmoothScroll/SmoothScrollContainer.gd" id="3_tn7l5"]
+[ext_resource type="Script" path="res://addons/SmoothScroll/scroll_damper/expo_scroll_damper.gd" id="4_ipnp8"]
+
+[sub_resource type="Resource" id="Resource_3dljs"]
+script = ExtResource("4_ipnp8")
+friction = 4.0
+minimum_velocity = 0.4
+rebound_strength = 7.0
+
+[sub_resource type="Resource" id="Resource_p4ta1"]
+script = ExtResource("4_ipnp8")
+friction = 4.0
+minimum_velocity = 0.4
+rebound_strength = 7.0
+
+[sub_resource type="Animation" id="Animation_7bbro"]
+resource_name = "fade"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"show"
+}, {
+"args": [],
+"method": &"hide"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rima3"]
+_data = {
+"fade": SubResource("Animation_7bbro")
+}
+
+[node name="Menu" type="CanvasLayer"]
+script = ExtResource("1_mbsch")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.927887, 0.521811, 0.771517, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="UI/ColorRect/MarginContainer"]
+layout_mode = 2
+stream = ExtResource("2_n5e14")
+autoplay = true
+expand = true
+loop = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/VBoxContainer"]
+layout_mode = 2
+
+[node name="QuitMargin" type="MarginContainer" parent="UI/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+
+[node name="quit" type="Button" parent="UI/VBoxContainer/HBoxContainer/QuitMargin"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 40
+text = "Quit"
+
+[node name="SettingsMargin" type="MarginContainer" parent="UI/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="settings" type="Button" parent="UI/VBoxContainer/HBoxContainer/SettingsMargin"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 40
+text = "Settings"
+
+[node name="TitleMargin" type="MarginContainer" parent="UI/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="Title" type="Label" parent="UI/VBoxContainer/TitleMargin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 180
+text = "RPG Run"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="ButtonsMargin" type="MarginContainer" parent="UI/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/VBoxContainer/VBoxContainer/ButtonsMargin"]
+layout_mode = 2
+alignment = 1
+
+[node name="StartMargin" type="MarginContainer" parent="UI/VBoxContainer/VBoxContainer/ButtonsMargin/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="start" type="Button" parent="UI/VBoxContainer/VBoxContainer/ButtonsMargin/HBoxContainer/StartMargin"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+text = "Start"
+
+[node name="LevelMargin" type="MarginContainer" parent="UI/VBoxContainer/VBoxContainer/ButtonsMargin/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="levels" type="Button" parent="UI/VBoxContainer/VBoxContainer/ButtonsMargin/HBoxContainer/LevelMargin"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+text = "Levels"
+
+[node name="LevelsLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="LevelsLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ColorRect" type="ColorRect" parent="LevelsLayer/MarginContainer"]
+layout_mode = 2
+color = Color(1, 0.73, 0.55, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelsLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ExitMargin" type="MarginContainer" parent="LevelsLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+
+[node name="exit" type="Button" parent="LevelsLayer/VBoxContainer/ExitMargin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Exit"
+
+[node name="TitleMargin" type="MarginContainer" parent="LevelsLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="Label" type="Label" parent="LevelsLayer/VBoxContainer/TitleMargin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "Levels"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="LevelsLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="SmoothScrollContainer" type="ScrollContainer" parent="LevelsLayer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+script = ExtResource("3_tn7l5")
+wheel_scroll_damper = SubResource("Resource_3dljs")
+dragging_scroll_damper = SubResource("Resource_p4ta1")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LevelsLayer/VBoxContainer/MarginContainer/SmoothScrollContainer"]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="SettingsLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ColorRect" type="ColorRect" parent="SettingsLayer/MarginContainer"]
+layout_mode = 2
+color = Color(0.20871, 0.20871, 0.20871, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ExitMargin" type="MarginContainer" parent="SettingsLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+
+[node name="exit" type="Button" parent="SettingsLayer/VBoxContainer/ExitMargin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Exit"
+
+[node name="LoadingLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="LoadingLayer"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LoadingLayer"]
+libraries = {
+"": SubResource("AnimationLibrary_rima3")
+}
+
+[connection signal="pressed" from="UI/VBoxContainer/HBoxContainer/QuitMargin/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/HBoxContainer/SettingsMargin/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/VBoxContainer/ButtonsMargin/HBoxContainer/StartMargin/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/VBoxContainer/ButtonsMargin/HBoxContainer/LevelMargin/levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="LevelsLayer/VBoxContainer/ExitMargin/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="SettingsLayer/VBoxContainer/ExitMargin/exit" to="." method="_on_exit_pressed"]

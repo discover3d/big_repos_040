@@ -1,0 +1,189 @@
+[gd_scene load_steps=15 format=3 uid="uid://b1t08thn3h60p"]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_6p04o"]
+[ext_resource type="Texture2D" uid="uid://3ke0l6da3yva" path="res://assets/textures/grids/Light/texture_06.png" id="1_tc5o7"]
+[ext_resource type="PackedScene" uid="uid://bs3eyhhg2rcia" path="res://props/exit_door.tscn" id="1_vuftq"]
+[ext_resource type="Texture2D" uid="uid://dprwn2mbhlchg" path="res://assets/textures/grids/Green/texture_08.png" id="3_2lioq"]
+[ext_resource type="Texture2D" uid="uid://dhgdwpnq35vpd" path="res://assets/textures/grids/Orange/texture_08.png" id="3_g5ugg"]
+[ext_resource type="PackedScene" uid="uid://gq8gbyc4echt" path="res://props/deadly-block.tscn" id="3_icx6d"]
+[ext_resource type="PackedScene" uid="uid://ds04nuypx3vt6" path="res://weapons/rocket.tscn" id="4_ep53j"]
+[ext_resource type="PackedScene" uid="uid://bjhcjf4412dvj" path="res://weapons/rpg.tscn" id="5_woeei"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lva12"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_4ktn1"]
+sky_material = SubResource("ProceduralSkyMaterial_lva12")
+
+[sub_resource type="Environment" id="Environment_agfb0"]
+background_mode = 2
+sky = SubResource("Sky_4ktn1")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hmp81"]
+albedo_texture = ExtResource("1_tc5o7")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_buswo"]
+albedo_texture = ExtResource("3_g5ugg")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kouif"]
+albedo_texture = ExtResource("3_2lioq")
+uv1_triplanar = true
+
+[node name="Level02" type="Node3D"]
+script = ExtResource("1_6p04o")
+lowest_point = -12.0
+
+[node name="Enviroment" type="Node" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Enviroment"]
+transform = Transform3D(0.942713, 0.264645, -0.203112, -0.129411, 0.851269, 0.508521, 0.30748, -0.453105, 0.836751, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Enviroment"]
+environment = SubResource("Environment_agfb0")
+
+[node name="Meshes" type="Node3D" parent="."]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+material_override = SubResource("StandardMaterial3D_hmp81")
+use_collision = true
+size = Vector3(6, 2, 10)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -1.3, -4.2)
+material_override = SubResource("StandardMaterial3D_hmp81")
+use_collision = true
+size = Vector3(2, 10, 18.4)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -1.3, 0)
+material_override = SubResource("StandardMaterial3D_hmp81")
+use_collision = true
+size = Vector3(2, 10, 10)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3, 6)
+material_override = SubResource("StandardMaterial3D_hmp81")
+use_collision = true
+size = Vector3(10, 10, 2)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -4.1, -9.2)
+material_override = SubResource("StandardMaterial3D_hmp81")
+use_collision = true
+size = Vector3(2, 4.4, 8.4)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.1, -13.15)
+material_override = SubResource("StandardMaterial3D_hmp81")
+use_collision = true
+size = Vector3(6, 4.4, 0.5)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.1, -13.15)
+material_override = SubResource("StandardMaterial3D_hmp81")
+use_collision = true
+size = Vector3(6, 4.4, 0.5)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, -4.1, -6.45)
+material_override = SubResource("StandardMaterial3D_hmp81")
+use_collision = true
+size = Vector3(6.6, 4.4, 2.9)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, -1.3, -11.75)
+material_override = SubResource("StandardMaterial3D_hmp81")
+use_collision = true
+size = Vector3(6.6, 10, 7.7)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, -1.3, -3.9)
+material_override = SubResource("StandardMaterial3D_hmp81")
+use_collision = true
+size = Vector3(6.6, 10, 2.2)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, -1.3, -6.45)
+material_override = SubResource("StandardMaterial3D_hmp81")
+use_collision = true
+size = Vector3(4.8, 10, 7.3)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Meshes/CSGBox3D12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.5, -0.0499997)
+material_override = SubResource("StandardMaterial3D_hmp81")
+operation = 2
+use_collision = true
+size = Vector3(1.8, 2.2, 1.2)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.35, -9.2)
+material_override = SubResource("StandardMaterial3D_buswo")
+use_collision = true
+size = Vector3(0.6, 4.5, 8.4)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -0.95, -6.45)
+material_override = SubResource("StandardMaterial3D_kouif")
+use_collision = true
+size = Vector3(0.2, 1.9, 2.9)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, -3.01934, -6.62234)
+material_override = SubResource("StandardMaterial3D_hmp81")
+use_collision = true
+size = Vector3(6, 2, 6.6)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Meshes/CSGBox3D2"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0.870711, 3.47371)
+material_override = SubResource("StandardMaterial3D_hmp81")
+operation = 2
+calculate_tangents = false
+use_collision = true
+size = Vector3(6, 0.1, 1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3, -14.5)
+material_override = SubResource("StandardMaterial3D_hmp81")
+use_collision = true
+size = Vector3(10, 10, 2.2)
+
+[node name="Killers" type="Node3D" parent="."]
+
+[node name="deadly" parent="Killers" instance=ExtResource("3_icx6d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.25, -10.4)
+size = Vector3(6, 0.5, 6)
+
+[node name="CollisionShape3D" parent="Killers/deadly/Area3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.19209e-07, 0.0500002, 3.8)
+
+[node name="Weapons" type="Node3D" parent="."]
+
+[node name="rocket" parent="Weapons" instance=ExtResource("4_ep53j")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 1, 1, 0)
+
+[node name="RPG" parent="Weapons" instance=ExtResource("5_woeei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.3, 0)
+
+[node name="rocket2" parent="Weapons" instance=ExtResource("4_ep53j")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 1.6, 1, -3.8)
+
+[node name="rocket3" parent="Weapons" instance=ExtResource("4_ep53j")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -3.2, -1.9, -12.3)
+
+[node name="rocket4" parent="Weapons" instance=ExtResource("4_ep53j")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 2.6, -1.9, -13.2)
+
+[node name="start_position" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 3.8)
+
+[node name="ExitDoor" parent="." instance=ExtResource("1_vuftq")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, -11.7, -1.9, -6.5)
+
+[editable path="Killers/deadly"]
